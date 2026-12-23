@@ -1,31 +1,23 @@
-# LeaCoder0 — Personal site
+# LeaCoder0: personal site
 
-One-page portfolio for [LeaCoder0](https://leacoder0.github.io/): full-stack software engineer. Built for GitHub Pages with a **theme side pane** (system/light/dark + accent color picker).
+[leacoder0.github.io](https://leacoder0.github.io/) is one page built around a picture of a desk. Click a monitor to open that part of the page in a window you can drag. By day the chair is empty, by night I'm at the desk.
+
+Plain HTML, CSS and JavaScript. No build step.
 
 ## Run locally
-
-From this folder:
 
 ```bash
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Deploy to GitHub Pages
+## Edit
 
-1. Push this folder to your repo (e.g. `leacoder0/leacoder0.github.io` or any repo name).
-2. **Settings → Pages**: Source = “Deploy from a branch”, branch = `main`, folder = `/ (root)`.
-3. Site will be at `https://leacoder0.github.io/` (user site) or `https://leacoder0.github.io/repo-name/` (project site).
+- **Text and projects:** `index.html`. Each `<section>` is also what its desk window shows, so there is only one copy to change.
+- **Ledger verdicts:** add real numbers to a row in `#ledger-table`, for example `<tr data-hours="4" data-minutes="3" data-runs="90">` (hours to build, minutes saved per run, runs so far). A "Balance" column appears once any row has them.
+- **Repos under "Now":** the names in `data-repos` on `#live-list`. Dates come from the GitHub API; the dates in the HTML are the fallback.
+- **Monitor positions:** `--x --y --w --h` on each `.spot`, in percent of the picture.
+- **Colors:** the `[data-theme]` blocks at the top of `styles.css`.
+- **Terminal commands:** `COMMANDS` in `script.js`.
 
-## Customize
-
-- **Content:** Edit `index.html` — replace placeholders for resume, email, GitHub, LinkedIn, and project links when ready.
-- **Theme:** Use the **theme** button (bottom-right) to switch System/Light/Dark and pick an accent color. Choices are saved in `localStorage`.
-- **Colors/variables:** All theme colors are in `styles.css` (`:root` and `[data-theme]`). Accent is also controlled by the pane and `script.js` (stored in `localStorage`).
-- **Profile photo:** Replace the avatar block in the hero with an `<img>` pointing to a file (e.g. `me.jpg`) in this folder.
-
-## Placeholders to hook up later
-
-- Resume link (Work section)
-- Email, GitHub, LinkedIn (Contact section)
-- Project links (each card has a “Link coming soon” — set `href` and remove the `placeholder` class)
+The font is [Anek Tamil](https://github.com/EkType/Anek) (SIL Open Font License). `anek-tamil.woff2` only contains the letters used on the page, so rebuild it from the full font if you add more Tamil text.

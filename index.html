@@ -2,178 +2,250 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="./favicon.ico" type="image/x-icon">
-  <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
-  <title>LeaCoder0 — Software Engineer</title>
-  <meta name="description" content="Full-stack software engineer. I automate the stuff nobody cares about—for fun and the excitement of the process.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeaCoder0, software engineer</title>
+  <meta name="description" content="Full-stack software engineer. I automate the stuff nobody cares about, for the fun of the process.">
+  <link rel="canonical" href="https://leacoder0.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://leacoder0.github.io/">
+  <meta property="og:title" content="LeaCoder0, software engineer">
+  <meta property="og:description" content="I automate the stuff nobody cares about. Have a look around the desk.">
+  <meta property="og:image" content="https://leacoder0.github.io/assets/og.jpg">
+  <meta property="og:image:alt" content="Illustration of a developer at a desk with seven monitors, under a glowing blueprint of a lion">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0a1029">
+  <link rel="icon" href="./assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preload" href="./assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Pick the scene before first paint.
+    (function () {
+      var t; try { t = localStorage.getItem('learner-site-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="bg-profile" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-
-  <!-- Theme side pane -->
-  <aside class="theme-pane" id="theme-pane" aria-label="Theme and color settings">
-    <div class="theme-pane-header">
-      <h2 class="theme-pane-title">Theme</h2>
-      <button type="button" class="theme-pane-close" id="theme-pane-close" aria-label="Close theme panel">&times;</button>
-    </div>
-    <div class="theme-pane-body">
-      <div class="theme-option">
-        <label class="theme-option-label">Appearance</label>
-        <div class="theme-option-buttons" role="group" aria-label="Color scheme">
-          <button type="button" class="theme-btn" data-theme="system" aria-pressed="false">System</button>
-          <button type="button" class="theme-btn" data-theme="light" aria-pressed="false">Light</button>
-          <button type="button" class="theme-btn active" data-theme="dark" aria-pressed="true">Dark</button>
-        </div>
-      </div>
-      <div class="theme-option">
-        <label class="theme-option-label">Accent color</label>
-        <div class="accent-presets">
-          <button type="button" class="accent-swatch" data-accent="#e07c4c" style="--swatch:#e07c4c; background-color:#e07c4c" aria-label="Warm coral"></button>
-          <button type="button" class="accent-swatch" data-accent="#22d3ee" style="--swatch:#22d3ee; background-color:#22d3ee" aria-label="Cyan"></button>
-          <button type="button" class="accent-swatch active" data-accent="#a78bfa" style="--swatch:#a78bfa; background-color:#a78bfa" aria-label="Violet"></button>
-          <button type="button" class="accent-swatch" data-accent="#34d399" style="--swatch:#34d399; background-color:#34d399" aria-label="Emerald"></button>
-          <button type="button" class="accent-swatch" data-accent="#f59e0b" style="--swatch:#f59e0b; background-color:#f59e0b" aria-label="Amber"></button>
-        </div>
-        <div class="accent-custom">
-          <label class="visually-hidden" for="accent-picker">Custom accent color</label>
-          <input type="color" id="accent-picker" value="#a78bfa" class="accent-picker">
-          <span class="accent-custom-label">Custom</span>
-        </div>
-      </div>
-    </div>
-  </aside>
-  <button type="button" class="theme-pane-toggle" id="theme-pane-toggle" aria-label="Open theme settings" aria-expanded="false">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-  </button>
+  <a class="skip" href="#main">Skip to content</a>
 
   <header class="header">
-    <nav class="nav">
-      <a href="#" class="logo">LeaCoder0</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
+    <nav class="nav" aria-label="Main">
+      <a href="./" class="logo"><img src="./assets/favicon.png" alt="" width="30" height="30">LeaCoder0</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#ledger">Ledger</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#now">Now</a></li>
+        <li><a href="#log">Log</a></li>
+        <li><a href="https://github.com/LeaCoder0" rel="me">GitHub</a></li>
       </ul>
-      <button class="nav-toggle" aria-label="Toggle menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <button type="button" class="theme-open" popovertarget="theme-panel">Theme</button>
     </nav>
   </header>
 
-  <main>
+  <div class="theme-panel" id="theme-panel" popover aria-label="Theme settings">
+    <h2>Light</h2>
+    <div class="theme-row" role="group" aria-label="Light">
+      <button type="button" class="theme-btn" data-choice="light" aria-pressed="false">Day</button>
+      <button type="button" class="theme-btn" data-choice="dark" aria-pressed="false">Night</button>
+      <button type="button" class="theme-btn" data-choice="system" aria-pressed="false">System</button>
+    </div>
+    <h2>Accent</h2>
+    <div class="theme-row" role="group" aria-label="Accent color">
+      <button type="button" class="swatch" data-accent="#e07c4c" style="--swatch:#e07c4c" aria-pressed="false" aria-label="Coffee cup orange"></button>
+      <button type="button" class="swatch" data-accent="#22d3ee" style="--swatch:#22d3ee" aria-pressed="false" aria-label="Cyan"></button>
+      <button type="button" class="swatch" data-accent="#a78bfa" style="--swatch:#a78bfa" aria-pressed="false" aria-label="Violet"></button>
+      <button type="button" class="swatch" data-accent="#34d399" style="--swatch:#34d399" aria-pressed="false" aria-label="Emerald"></button>
+      <button type="button" class="swatch" data-accent="#f59e0b" style="--swatch:#f59e0b" aria-pressed="false" aria-label="Amber"></button>
+      <input type="color" id="accent-picker" value="#e07c4c" aria-label="Custom accent color">
+    </div>
+  </div>
+
+  <main id="main">
     <section class="hero">
-      <div class="hero-profile">
-        <div class="hero-avatar">
-          <img src="./profile_image.png" alt="LeaCoder0" width="120" height="120" loading="lazy">
-        </div>
-        <div class="hero-intro">
-          <p class="hero-label">Full-stack Software Engineer</p>
-          <h1 class="hero-title">LeaCoder0</h1>
-          <p class="hero-tagline">Overthinker, probably overthinking right now.</p>
-          <p class="hero-desc">
-            I like to code and automate the stuff that nobody cares about. It may take me three or four hours to automate something that could be done in minutes—but I'm here for the fun and the excitement the process gives me. The hours spent automating will be saved when I use it for real.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">See my projects</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
-          </div>
+      <div class="hero-text">
+        <h1><span lang="ta">வணக்கம்,</span> I'm LeaCoder0.</h1>
+        <p class="hero-lead">Full-stack software engineer. I'll spend three or four hours automating something that takes minutes, because the process is the fun part.</p>
+        <p class="hero-aside">Overthinker, probably overthinking right now.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="https://github.com/LeaCoder0" class="btn btn-quiet">GitHub</a>
         </div>
       </div>
-    </section>
 
-    <section id="about" class="section about">
-      <h2 class="section-title">Why I build</h2>
-      <div class="about-content">
-        <p class="about-lead">
-          I automate things for the thrill of it. The payoff is the process—and the time I get back every time I run the script.
+      <div class="desk">
+        <div class="scene">
+          <img class="scene-night" src="./assets/desk-night.webp" width="856" height="570" alt="Night at my desk: a developer in a hoodie working between seven monitors, under a glowing blueprint of a lion.">
+          <img class="scene-day" src="./assets/desk-day.webp" width="856" height="570" alt="The same desk by day: the chair is gone, the monitors are still running.">
+          <button type="button" class="spot" style="--x:6.3;--y:35.1;--w:13.8;--h:37.2" data-open="projects"><span>Projects</span></button>
+          <button type="button" class="spot" style="--x:20.4;--y:42.1;--w:18.3;--h:23.7" data-open="ledger"><span>Ledger</span></button>
+          <button type="button" class="spot" style="--x:39.1;--y:45.3;--w:24;--h:39.8" data-open="about"><span>About me</span></button>
+          <button type="button" class="spot" style="--x:63.4;--y:42.1;--w:18.3;--h:23.7" data-open="now"><span>Now</span></button>
+          <button type="button" class="spot" style="--x:82;--y:34.4;--w:12.9;--h:42.8" data-open="skills"><span>Skills</span></button>
+          <button type="button" class="spot" style="--x:14.2;--y:70.2;--w:20.8;--h:17.5" data-open="log"><span>Log</span></button>
+          <button type="button" class="spot" style="--x:67.2;--y:67.5;--w:16.3;--h:21" data-open="terminal"><span>Terminal</span></button>
+          <button type="button" class="spot spot-lion" style="--x:41.7;--y:5.2;--w:17.3;--h:35.5" data-run="overthink" data-from="lion"><span>Overthink</span></button>
+        </div>
+        <p class="desk-note">
+          <span class="if-night">Night: at the desk, building something.</span>
+          <span class="if-day">Day: at the day job. The scripts keep running.</span>
+          Pick a screen to open it.
         </p>
-        <p class="about-lang">I work and think in <strong>English</strong> and <strong>தமிழ் (Tamil)</strong>.</p>
       </div>
     </section>
 
-    <section id="projects" class="section projects">
-      <h2 class="section-title">Projects</h2>
-      <p class="section-desc">Things I’ve built for fun and for use. Links coming soon.</p>
-      <div class="cards">
-        <article class="card" data-reveal>
-          <div class="card-icon">📈</div>
-          <h3>Stock price bots</h3>
-          <p>Bots to check stock market prices and alerts.</p>
-          <a href="#" class="card-link placeholder">Link coming soon</a>
+    <section id="projects" class="section" data-title="Projects">
+      <h2>Projects</h2>
+      <div class="section-main">
+        <article class="project">
+          <h3><a href="https://github.com/LeaCoder0/gitarius">gitarius</a></h3>
+          <p>Git and GitHub in plain English. Every push is scanned for secrets first, to catch a stray key before it leaves the laptop. A language model only steps in when the ordinary parser can't read the sentence.</p>
+          <pre><code><b>$</b> gitarius do "create a private repo called widgets and push it"
+<b>$</b> gitarius scan --scope all    <i># audit without pushing</i></code></pre>
+          <p class="meta">TypeScript, Node</p>
         </article>
-        <article class="card" data-reveal>
-          <div class="card-icon">📊</div>
-          <h3>Portfolio dashboard</h3>
-          <p>Dashboard to track and visualize portfolio performance.</p>
-          <a href="#" class="card-link placeholder">Link coming soon</a>
+        <article class="project">
+          <h3><a href="https://github.com/LeaCoder0/android-clip">android-clip</a></h3>
+          <p>Read and write an Android phone's clipboard from the terminal. No root, and no mirror window left open. The clipboard mechanism is adapted from scrcpy.</p>
+          <pre><code><b>$</b> android-clip set 'https://example.com'
+clipboard set on device
+<b>$</b> android-clip copy    <i># this machine's clipboard to the phone</i></code></pre>
+          <p class="meta">Java, shell, ADB</p>
         </article>
-        <article class="card" data-reveal>
-          <div class="card-icon">🖥️</div>
-          <h3>Local webapps</h3>
-          <p>Lots of small local web apps for daily workflows.</p>
-          <a href="#" class="card-link placeholder">Link coming soon</a>
+        <article class="project">
+          <h3><a href="https://github.com/LeaCoder0/cursor-auto-model">cursor-auto-model</a></h3>
+          <p>Picks the right AI model for each prompt with a small classifier running locally. Bigger prompts are split into tasks, sorted by what depends on what, and run in parallel.</p>
+          <pre><code><b>$</b> python3 router.py --validate
+router: 13 buckets, 145 ladder entries, catalogue=93 ids</code></pre>
+          <p class="meta">Python, Ollama</p>
         </article>
-        <article class="card" data-reveal>
-          <div class="card-icon">🤖</div>
-          <h3>Telegram bots</h3>
-          <p>Tele bots for notifications, data, and automation.</p>
-          <a href="#" class="card-link placeholder">Link coming soon</a>
-        </article>
-        <article class="card" data-reveal>
-          <div class="card-icon">📱</div>
-          <h3>Demo mobile apps</h3>
-          <p>2–3 demo mobile apps that hit APIs and display data.</p>
-          <a href="#" class="card-link placeholder">Link coming soon</a>
-        </article>
+
+        <h3 class="more-title">Also built, code not public</h3>
+        <dl class="more">
+          <div><dt>arena-lite</dt><dd>Offline Android chess against Stockfish. Hints explain why a move is good, using rules rather than AI. <span>Kotlin, Compose</span></dd></div>
+          <div><dt>localcast</dt><dd>Plays videos from a laptop or phone on the TV over Wi-Fi, and remembers where you stopped. <span>Kotlin, Python</span></dd></div>
+          <div><dt>git-visualizer</dt><dd>Shows the net diff of only the commits you pick, without touching the working tree. <span>FastAPI, React</span></dd></div>
+          <div><dt>pdf2audiobook</dt><dd>Turns a PDF or EPUB into one MP3 per chapter, offline. <span>Python</span></dd></div>
+          <div><dt>tctl</dt><dd>Scripts the Terminator terminal: open panes, type into them, wait for output. <span>Python, GTK</span></dd></div>
+        </dl>
+        <p class="quiet">Plus stock price bots, a portfolio dashboard and a pile of Telegram bots.</p>
       </div>
     </section>
 
-    <section id="skills" class="section skills">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills-list">
-        <span class="skill-tag">Java</span>
-        <span class="skill-tag">Bash</span>
-        <span class="skill-tag">JavaScript</span>
-        <span class="skill-tag">HTML / CSS</span>
-        <span class="skill-tag">React <em>(learning)</em></span>
-        <span class="skill-tag">Mobile development <em>(learning)</em></span>
+    <section id="ledger" class="section" data-title="Was it worth automating?">
+      <h2>Was it worth automating?</h2>
+      <div class="section-main">
+        <p class="lead">The hours I spend come back a few minutes at a time. Move the sliders to see when a script pays for itself.</p>
+        <form id="calc" class="calc">
+          <label for="hours">Building it takes <output id="out-hours" for="hours">4 hours</output></label>
+          <input type="range" id="hours" name="hours" min="1" max="40" value="4">
+          <label for="minutes">Each run saves <output id="out-minutes" for="minutes">3 minutes</output></label>
+          <input type="range" id="minutes" name="minutes" min="1" max="60" value="3">
+          <label for="runs">I run it <output id="out-runs" for="runs">5 times a week</output></label>
+          <input type="range" id="runs" name="runs" min="1" max="50" value="5">
+        </form>
+        <div class="payoff" id="payoff" data-state="paid" style="--at:31%" role="status">
+          <p id="verdict">Pays off after 80 runs, in 4 months.</p>
+          <div class="payoff-bar" aria-hidden="true"><i></i></div>
+          <p class="payoff-scale" aria-hidden="true"><span>today</span><span>one year</span></p>
+          <p id="verdict-note">After one year you are 9 hours ahead.</p>
+        </div>
+
+        <h3>Chores I no longer do by hand</h3>
+        <!-- To show a verdict for a row, add your real numbers:
+             <tr data-hours="4" data-minutes="3" data-runs="90">  (hours to build, minutes saved per run, total runs so far) -->
+        <table class="ledger" id="ledger-table">
+          <thead><tr><th scope="col">The chore</th><th scope="col">What does it now</th></tr></thead>
+          <tbody>
+            <tr><td>Checking a push for secrets</td><td>gitarius</td></tr>
+            <tr><td>Getting a link from laptop to phone</td><td>android-clip</td></tr>
+            <tr><td>Choosing which AI model to use</td><td>cursor-auto-model</td></tr>
+            <tr><td>Working out what five commits changed in total</td><td>git-visualizer</td></tr>
+            <tr><td>Copying a video over to watch it on the TV</td><td>localcast</td></tr>
+            <tr><td>Splitting a book into audio chapters</td><td>pdf2audiobook</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section id="work" class="section work">
-      <h2 class="section-title">Work & education</h2>
-      <div class="work-content">
-        <p><strong>Currently:</strong> Software Developer. I keep the company name private.</p>
-        <p><strong>Education:</strong> Graduated college.</p>
+    <section id="about" class="section" data-title="About me">
+      <h2>About me</h2>
+      <div class="section-main about">
+        <img src="./assets/face.webp" alt="Illustrated portrait: dark wavy hair, glasses, blue hoodie" width="144" height="144" loading="lazy">
+        <div>
+          <p class="lead">I automate things for the thrill of it. The payoff is the process, and the time I get back every time I run the script.</p>
+          <p>By day I'm a software developer. I keep the company name private.</p>
+          <p>I work and think in English and <span lang="ta">தமிழ்</span> (Tamil).</p>
+        </div>
       </div>
-      <a href="#" class="btn btn-ghost placeholder-resume">Resume — link coming soon</a>
     </section>
 
-    <section id="contact" class="section contact">
-      <h2 class="section-title">Contact</h2>
-      <p class="contact-desc">Drop a line or find me online. Placeholders below—I’ll hook these up soon.</p>
-      <div class="contact-links">
-        <a href="#" class="contact-link placeholder">📧 Email — coming soon</a>
-        <a href="#" class="contact-link placeholder">GitHub — coming soon</a>
-        <a href="#" class="contact-link placeholder">LinkedIn — coming soon</a>
+    <section id="now" class="section" data-title="Now">
+      <h2>Now</h2>
+      <div class="section-main">
+        <p class="lead">Learning React and mobile development by building things I want to use.</p>
+        <h3>Last touched on GitHub</h3>
+        <ul class="live" id="live-list" data-repos="gitarius android-clip cursor-auto-model LeaCoder0.github.io">
+          <li><a href="https://github.com/LeaCoder0/android-clip">android-clip</a><time datetime="2026-08-25">25 Aug 2026</time></li>
+          <li><a href="https://github.com/LeaCoder0/cursor-auto-model">cursor-auto-model</a><time datetime="2026-08-22">22 Aug 2026</time></li>
+          <li><a href="https://github.com/LeaCoder0/gitarius">gitarius</a><time datetime="2026-04-19">19 Apr 2026</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" class="section" data-title="Skills">
+      <h2>Skills</h2>
+      <div class="section-main">
+        <dl class="skills">
+          <div><dt>Main languages</dt><dd>Java, JavaScript, Bash, HTML and CSS</dd></div>
+          <div><dt>In my own projects</dt><dd>Python, TypeScript, Kotlin, Node, FastAPI, ADB</dd></div>
+          <div><dt>Learning</dt><dd>React, mobile development with Jetpack Compose</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="log" class="section" data-title="Log">
+      <h2>Log</h2>
+      <div class="section-main">
+        <ol class="log">
+          <li><time datetime="2026-12-23">23 Dec 2026</time><p>Rebuilt this site as a desk you can click on.</p></li>
+          <li><time datetime="2026-08-25">25 Aug 2026</time><p>Published <a href="https://github.com/LeaCoder0/android-clip">android-clip</a>.</p></li>
+          <li><time datetime="2026-04-18">18 Apr 2026</time><p>Published <a href="https://github.com/LeaCoder0/gitarius">gitarius</a> and <a href="https://github.com/LeaCoder0/cursor-auto-model">cursor-auto-model</a> on the same day.</p></li>
+          <li><time datetime="2026-02-07">7 Feb 2026</time><p>First version of this site.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="terminal" class="section" data-title="Terminal">
+      <h2>Terminal</h2>
+      <div class="section-main">
+        <div class="term">
+          <div class="term-out" id="term-out" role="log" aria-label="Terminal output" tabindex="0"><p>Type help, or just overthink.</p></div>
+          <form class="term-form" id="term-form">
+            <label for="term-in">$</label>
+            <input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command">
+            <button type="submit" class="btn btn-quiet">Run</button>
+          </form>
+        </div>
+        <p class="term-keys">
+          <button type="button" class="btn btn-quiet" data-run="help">help</button>
+          <button type="button" class="btn btn-quiet" data-run="overthink">overthink</button>
+          <button type="button" class="btn btn-quiet" data-run="day">day</button>
+          <button type="button" class="btn btn-quiet" data-run="night">night</button>
+        </p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>LeaCoder0 · Software Engineer · <a href="https://leacoder0.github.io/">leacoder0.github.io</a></p>
+    <p>LeaCoder0. Find me on <a href="https://github.com/LeaCoder0">GitHub</a>.</p>
+    <p>Plain HTML, CSS and JavaScript. <a href="https://github.com/LeaCoder0/LeaCoder0.github.io">Read the source</a>.</p>
   </footer>
 
+  <div id="windows"></div>
   <script src="./script.js"></script>
 </body>
 </html>
