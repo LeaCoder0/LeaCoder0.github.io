@@ -206,17 +206,26 @@
 
   /* ---------- terminal ---------- */
   var term = $('#term-out'), form = $('#term-form'), input = $('#term-in');
-  var history = [], at = 0, thought = 0;
+  var history = [], at = 0, queue = [], last = null;
   var PLACES = ['about', 'projects', 'ledger', 'now', 'skills', 'log'];
+  // Everything can become numbers; numbers can be analysed; then it can be automated.
+  // The first run states that idea. Later runs show it in one project each, in random order, with no repeats until all are used.
   var THOUGHTS = [
-    'This takes two minutes by hand. A script would take ten.',
-    'If it is a script, it should have flags.',
-    'If it has flags, it needs a help page.',
-    'Someone might run it on a different machine. Better detect that.',
-    'It should probably be a plugin system.',
-    'The plugin system needs a name.',
-    'Three hours in. The original task is still not done.',
-    'Done. Runs in 0.2 seconds. I will never need it again.'
+    ['everything', 'Anything around me can be turned into numbers.', 'Once it is numbers, I can analyse it.', 'Once I understand it, I can automate it.', 'So I look at things and wonder what their numbers are.'],
+    ['tvs-lite', 'A ride feels like wind and noise.', 'The bike sees speed, rpm, gear and fuel.', 'Save those numbers and the mileage works itself out.', 'Now the road is a CSV file. I still enjoy the wind.'],
+    ['ir-remote', 'A remote button is a light, blinking too fast to see.', 'Time the blinks and you have a list of numbers.', 'A phone can blink the same list.', 'So every remote in the house fits in one database.'],
+    ['pdf2audiobook', 'A voice is air, moving.', 'Measure it thousands of times a second and it is numbers.', 'So a program can go from page to numbers to voice.', 'Now the book reads itself.'],
+    ['amz-search', 'A shopping page is a table in a costume.', 'RAM, storage, battery, price: all numbers.', 'Numbers can be compared. Adverts cannot.', 'So I write ram>=8 price<20000 and skip the browsing.'],
+    ['nodehub', 'How is that machine feeling?', 'It has ports, processes and browsers. I can count those.', 'Watch the count and a change stands out in seconds.', 'Now the machine tells me before I ask.'],
+    ['mbti', 'Surely not a personality?', 'Forty questions, each answered from 1 to 7.', 'Add them up and you land on one of sixteen types.', 'It may be wrong about me, but it can show its working.'],
+    ['analyse-algo-trading', 'A market is a crowd changing its mind.', 'It all comes out as one number: the price.', 'Numbers have a history, so an idea can fail on paper first.', 'Most of mine did. That is the cheapest place to fail.'],
+    ['ani-search', 'Is this show any good?', 'Reviews are words. Words can be counted, good and bad.', 'Count enough of them and an opinion becomes a score.', 'It is only a hint. So is a review.'],
+    ['titan-watch', 'A watch face is a grid: 466 by 466 dots.', 'Every dot is a colour, and every colour is a number.', 'If I can write the numbers, I can draw the face.', 'Telling the time is just the numbers that keep changing.'],
+    ['localcast', 'Where did I stop the film?', 'That is one number: how far in I was.', 'Keep it, and the TV can carry on from there.', 'A lot of memory is one number, written down in time.'],
+    ['converse', 'A photo, a link, a song: on the wire they are all bytes.', 'USB, Wi-Fi and Bluetooth all carry bytes.', 'So use whichever is there, and count what arrived.', 'If it drops, carry on from the count.'],
+    ['the ledger', 'Is it even worth automating?', 'That is numbers too: hours to build, minutes saved, runs a week.', '4 hours, 3 minutes, 5 runs: it pays off in 4 months.', 'So I automated deciding what to automate.'],
+    ['this picture', 'The desk is 1248 by 832 dots. That is 1,038,336 of them.', 'Each screen in it is a few corner points.', 'Give the browser the points and a picture becomes a menu.', 'You clicked on some numbers to get here.'],
+    ['language', 'வணக்கம் means hello. A computer stores it as seven numbers.', 'It stores hello as five.', 'Every language fits, once it is numbers.', 'So I think in Tamil, English and digits.']
   ];
   function print(text, cls) {
     var p = document.createElement('p');
@@ -224,8 +233,19 @@
     p.textContent = text; term.append(p); term.scrollTop = term.scrollHeight;
   }
   var COMMANDS = {
-    help: function () { print('about, projects, ledger, now, skills, log   open that screen\noverthink                                    think about it a bit more\nday, night                                   change the light\ngithub                                       open my GitHub\nclear                                        clean the screen'); },
-    overthink: function () { print(THOUGHTS[thought % THOUGHTS.length]); thought++; if (thought % THOUGHTS.length) print('(run it again to keep going)', 'dim'); },
+    help: function () { print('about, projects, ledger, now, skills, log   open that screen\noverthink                                    how I look at things, one project at a time\nday, night                                   change the light\ngithub                                       open my GitHub\nclear                                        clean the screen'); },
+    overthink: function () {
+      if (!queue.length) {
+        queue = THOUGHTS.slice();
+        for (var i = queue.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = queue[i]; queue[i] = queue[k]; queue[k] = t; }
+        if (!last) queue.push(queue.splice(queue.indexOf(THOUGHTS[0]), 1)[0]);
+        else if (queue[queue.length - 1] === last) queue.unshift(queue.pop());
+      }
+      last = queue.pop();
+      print('thinking about ' + last[0], 'dim');
+      print(last.slice(1).join('\n'));
+      print(queue.length ? '(run it again, there is more)' : '(that was all of it, so now I start over)', 'dim');
+    },
     day: function () { setTheme('light'); print('Lights on. I am at the day job, the chair is empty.'); },
     night: function () { setTheme('dark'); print('Lights off. Back at the desk.'); },
     whoami: function () { print('LeaCoder0. Overthinker, probably overthinking right now.'); },
